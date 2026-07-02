@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category — AdaFiyat</title>
+  <meta name="description" content="Compare market prices in North Cyprus instantly with AdaFiyat.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232B0A1E'/><text x='50' y='70' text-anchor='middle' font-size='55' font-weight='bold' fill='%23D82B6A'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/kategori.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menü">
+        <div class="hamburger-lines"><span></span><span></span><span></span></div>
+      </button>
+      <a href="index.html" class="logo">AdaFiyat
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="header-link header-home">Home</a>
+        <a href="yakinimda.html" class="header-link">Near Me</a>
+
+        <a href="asistan.html" class="header-link">🤖 Assistant</a>
+        <a href="firsat.html" class="header-link">🔥 Deals</a>
+        <button class="lang-toggle" id="langToggle" onclick="toggleLang()" aria-label="Language">EN</button>
+        <button class="dark-toggle" onclick="toggleDarkMode()" aria-label="Karanlık/Aydınlık Mod">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+        <a href="sepet.html" class="header-cart" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </a>
+        <div class="header-user-wrapper" id="headerUserWrapper">
+          <a href="login.html" class="user-menu-btn login-btn" id="headerLoginBtn" style="text-decoration:none;">
+            Login
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobildeki alt menü -->
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="mobile-nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg> Home</a>
+    <a href="firsat.html" class="mobile-nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+      </svg> Deals</a>
+    <a href="kategori.html" class="mobile-nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+      </svg> Categories</a>
+    <a href="yakinimda.html" class="mobile-nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+        <circle cx="12" cy="10" r="3" />
+      </svg> Near Me</a>
+
+  </nav>
+  <div class="toast" id="toast"></div>
+
+  <!-- Seçilen kategorinin başlığı ve resmi -->
+  <div class="kategori-hero">
+    <div class="kategori-banner">
+      <div class="kategori-banner-inner">
+        <div class="kategori-breadcrumb">
+          <a href="index.html" data-i18n="home">Home</a>
+          <span>›</span>
+          <span id="breadcrumbCategory">Category</span>
+        </div>
+        <div class="kategori-icon" id="categoryIcon">🛒</div>
+        <h1 class="kategori-title" id="categoryTitle">Loading...</h1>
+        <p class="kategori-desc" id="categoryDesc"></p>
+        <div class="kategori-count-badge" id="categoryCount" style="display:none">
+          <span id="productCountText">0</span> <span data-i18n="products_word">products</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kategoriler arası geçiş çubuğu -->
+  <div class="category-bar">
+    <div class="category-bar-inner" id="categoryBar"></div>
+  </div>
+
+  <!-- Ürün filtreleme ve listeleme bölümü -->
+  <div class="main-wrap">
+
+    <!-- FIRSAT ŞERİDİ — bu kategorinin indirimli ürünleri (js/kategori.js), fırsat yoksa gizli -->
+    <section class="deals-strip" id="dealsStrip" style="display:none">
+      <div class="deals-strip-head">
+        <h2 class="deals-strip-title" data-i18n="deals_of_week">This Week's Deals 🔥</h2>
+        <a href="firsat.html" class="deals-see-all" data-i18n="see_all">See all →</a>
+      </div>
+      <div class="carousel-wrap">
+        <button class="carousel-arrow left" onclick="scrollCarousel('deals',-1)" aria-label="Scroll left">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 4 5 10 11 16"/></svg>
+        </button>
+        <div class="carousel" id="dealsStripCarousel"></div>
+        <button class="carousel-arrow right" onclick="scrollCarousel('deals',1)" aria-label="Scroll right">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 4 11 10 5 16"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <div class="grid-layout" style="padding-top:24px">
+      <!-- Sol filtre paneli -->
+      <aside class="sidebar" id="sidebar">
+        <div class="filter-group">
+          <div class="filter-group-title" data-i18n="f_markets">Markets</div>
+          <div id="marketFilters"></div>
+        </div>
+        <div class="filter-divider"></div>
+        <div class="filter-group">
+          <div class="filter-group-title" data-i18n="f_price">Price Range</div>
+          <div class="price-display"><span>₺0</span><span id="priceMaxLabel">₺500</span></div>
+          <input type="range" class="price-slider" min="0" max="500" value="500" id="priceRange">
+        </div>
+        <div class="filter-divider"></div>
+        <div class="filter-group">
+          <div class="filter-group-title" data-i18n="f_sort">Sort By</div>
+          <select class="filter-select" id="sortSelect">
+            <option value="relevance" data-i18n="sort_relevance">Recommended</option>
+            <option value="price-asc" data-i18n="sort_price_asc">Price: Low to High</option>
+            <option value="price-desc" data-i18n="sort_price_desc">Price: High to Low</option>
+            <option value="savings" data-i18n="sort_savings">Most Savings</option>
+            <option value="name" data-i18n="sort_name">A-Z Sort</option>
+          </select>
+        </div>
+      </aside>
+
+      <!-- Ürün kartlarının sıralandığı alan -->
+      <div class="grid-main">
+        <div class="grid-topbar">
+          <div class="grid-count"><strong id="resultCount">0</strong> <span data-i18n="products_found">products found</span></div>
+          <div class="tag-filters">
+            <button class="tag-pill active" data-tag="all" data-i18n="tag_all">All</button>
+            <button class="tag-pill" data-tag="indirimli" data-i18n="tag_discounted">🔥 Discounted</button>
+            <button class="tag-pill" data-tag="en-ucuz" data-i18n="tag_cheapest">💰 Cheapest</button>
+            <button class="tag-pill" data-tag="yeni" data-i18n="tag_new">✨ New</button>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid">
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line price"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line price"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line price"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line price"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line price"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line price"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line price"></div>
+          </div>
+          <div class="skeleton-card">
+            <div class="skeleton skeleton-img"></div>
+            <div class="skeleton skeleton-line medium"></div>
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line price"></div>
+          </div>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title" data-i18n="empty_title">No results found</div>
+          <div class="empty-desc" data-i18n="empty_desc">Try a different search term or filter.</div>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-row">AdaFiyat
+        </div>
+        <p class="footer-desc">AdaFiyat is an independent price comparison platform aiming to help consumers in North Cyprus find the best prices.</p>
+        <p class="footer-desc">You can compare prices in Metropol, Şokmar, Dima, Macro, Erülkü, and Ünimar markets.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">Copyright © 2026 AdaFiyat Technology Inc.</div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://x.com/" target="_blank" rel="noopener" class="footer-social" aria-label="X">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.66l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="footer-social" aria-label="Facebook">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js?v=3"></script>
+  <script src="js/db.js?v=3"></script>
+  <script src="js/auth.js?v=9"></script>
+  <script src="js/common.js?v=11"></script>
+  <script src="js/kategori.js?v=8"></script>
+  <script src="js/i18n.js?v=4"></script>
+</body>
+
+</html>

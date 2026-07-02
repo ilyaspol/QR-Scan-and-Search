@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — AdaFiyat</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232B0A1E'/><text x='50' y='70' text-anchor='middle' font-size='55' font-weight='bold' fill='%23D82B6A'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin-index.css">
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div class="login-wrap" id="loginScreen" style="display: none;">
+    <div class="login-card">
+      <div class="login-logo">AdaFiyat
+        <span class="login-badge">ADMIN</span>
+      </div>
+      <h1 class="login-title">Admin Login</h1>
+      <p class="login-desc">Login to access the admin panel.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="admin@adafiyat.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="login-btn" id="loginBtn">Login</button>
+        <div class="login-error" id="loginError"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN LAYOUT -->
+  <div class="admin-layout" id="adminLayout">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-logo">AdaFiyat
+        <span class="admin-badge">ADMIN</span>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section-title">General</div>
+      <a href="index.html" class="sidebar-link active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+
+      <div class="sidebar-section-title">Management</div>
+      <a href="urunler.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Products
+      </a>
+      <a href="kategoriler.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Categories
+      </a>
+
+      <a href="raporlar.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        Price Reports
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <a href="../index.html" class="sidebar-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Site
+      </a>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="userAvatar">A</div>
+          <div>
+            <div class="sidebar-user-name" id="userName">Admin</div>
+            <div class="sidebar-user-role">Administrator</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="AdminAuth.logout()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+      <h1 class="admin-page-title">Dashboard</h1>
+      <p class="admin-page-desc">Welcome to the AdaFiyat admin panel.</p>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon products">📦</div>
+          <div class="stat-value" id="statProducts">—</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon categories">📁</div>
+          <div class="stat-value" id="statCategories">—</div>
+          <div class="stat-label">Categories</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon prices">💰</div>
+          <div class="stat-value" id="statPrices">—</div>
+          <div class="stat-label">Price Records</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <a href="urunler.html#yeni" class="quick-action">
+          <div class="quick-action-icon">➕</div>
+          <div>Add New Product</div>
+        </a>
+        <a href="urunler.html#csv" class="quick-action">
+          <div class="quick-action-icon">📄</div>
+          <div>Import via CSV</div>
+        </a>
+      </div>
+
+      <!-- Recent Products -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">Recently Added Products</div>
+          <a href="urunler.html" style="font-size:13px;color:var(--brand-purple);text-decoration:none;font-weight:600">View All →</a>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price Range</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recentProducts">
+            <tr><td colspan="4" style="text-align:center;color:var(--text-disabled);padding:32px">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/admin/admin-auth.js"></script>
+  <script>
+    const loginScreen = document.getElementById('loginScreen');
+    const adminLayout = document.getElementById('adminLayout');
+    const loginForm = document.getElementById('loginForm');
+    const loginError = document.getElementById('loginError');
+    const loginBtn = document.getElementById('loginBtn');
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Logging in...';
+      loginError.classList.remove('show');
+
+      try {
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        await AdminAuth.login(email, password);
+        // Auth state listener will handle the rest
+      } catch (err) {
+        loginError.textContent = err.message || 'Login failed. Check your credentials.';
+        loginError.classList.add('show');
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Login';
+      }
+    });
+
+    // Auth state check
+    AdminAuth.requireAdmin(async (user, userData) => {
+      // Login successful — show dashboard
+      loginScreen.style.display = 'none';
+      adminLayout.classList.add('show');
+
+      // User info
+      const nameEl = document.getElementById('userName');
+      const avatarEl = document.getElementById('userAvatar');
+      nameEl.textContent = userData.email || user.email;
+      avatarEl.textContent = (user.email || 'A')[0].toUpperCase();
+
+      // Load stats
+      await loadDashboardStats();
+      await loadRecentProducts();
+    }, () => {
+      loginScreen.style.display = 'flex';
+    });
+
+    async function loadDashboardStats() {
+      try {
+        // Product count
+        const productsSnap = await db.collection('products').get();
+        document.getElementById('statProducts').textContent = productsSnap.size;
+
+        // Category count
+        const categoriesSnap = await db.collection('categories').get();
+        document.getElementById('statCategories').textContent = categoriesSnap.size;
+
+        // Price record count
+        const pricesSnap = await db.collection('prices').get();
+        document.getElementById('statPrices').textContent = pricesSnap.size;
+      } catch (err) {
+        console.error('Stat loading error:', err);
+      }
+    }
+
+    async function loadRecentProducts() {
+      try {
+        const snap = await db.collection('products').orderBy('updatedAt', 'desc').limit(5).get();
+        const tbody = document.getElementById('recentProducts');
+
+        if (snap.empty) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-disabled);padding:32px">No products added yet</td></tr>';
+          return;
+        }
+
+        // Fetch categories
+        const catsSnap = await db.collection('categories').get();
+        const cats = {};
+        catsSnap.forEach(d => cats[d.data().slug] = d.data().name);
+
+        // Fetch prices
+        const pricesSnap = await db.collection('prices').get();
+        const priceMap = {};
+        pricesSnap.forEach(d => {
+          const p = d.data();
+          if (!priceMap[p.productId]) priceMap[p.productId] = [];
+          priceMap[p.productId].push(p.price);
+        });
+
+        tbody.innerHTML = snap.docs.map(doc => {
+          const p = doc.data();
+          const pp = priceMap[doc.id] || [];
+          const minP = pp.length ? Math.min(...pp).toFixed(2) : '—';
+          const maxP = pp.length ? Math.max(...pp).toFixed(2) : '—';
+          const catName = cats[p.category] || p.category || '—';
+          const imgSrc = (p.image && p.image.startsWith('http')) ? p.image : `../${p.image || 'assets/placeholder.png'}`;
+
+          return `<tr>
+            <td>
+              <div class="table-product">
+                <img src="${imgSrc}" class="table-product-img" alt="${p.name}" onerror="this.onerror=null; this.src='../assets/placeholder.png';">
+                <div>
+                  <div style="font-weight:600">${p.name}</div>
+                  <div style="font-size:12px;color:var(--text-disabled)">${p.unit || ''}</div>
+                </div>
+              </div>
+            </td>
+            <td>${catName}</td>
+            <td>₺${minP} — ₺${maxP}</td>
+            <td><span class="table-badge ${p.active === false ? 'inactive' : 'active'}">${p.active === false ? 'Inactive' : 'Active'}</span></td>
+          </tr>`;
+        }).join('');
+      } catch (err) {
+        console.error('Recent products loading error:', err);
+      }
+    }
+  </script>
+</body>
+</html>

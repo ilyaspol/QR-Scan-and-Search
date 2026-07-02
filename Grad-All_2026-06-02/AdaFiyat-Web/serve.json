@@ -1,0 +1,17 @@
+{
+  "cleanUrls": false,
+  "directoryListing": false,
+  "headers": [
+    {
+      "source": "**/*.@(html|js|css)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/urun", "destination": "/urun.html" },
+    { "source": "/kategori", "destination": "/kategori.html" },
+    { "source": "/yakinimda", "destination": "/yakinimda.html" },
+    { "source": "/login", "destination": "/login.html" }
+  ]
+}

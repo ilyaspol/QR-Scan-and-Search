@@ -1,0 +1,110 @@
+.yakin-container { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.yakin-header { margin-bottom: 32px; }
+.yakin-title {
+  font-family: var(--font-display); font-size: 28px; font-weight: 700;
+  color: var(--text-default); letter-spacing: -0.03em; margin-bottom: 4px;
+}
+.yakin-subtitle { font-size: 14px; color: var(--text-subtle); }
+
+/* Konum İzni */
+.location-prompt {
+  text-align: center; padding: 60px 24px;
+  background: var(--bg-container); border-radius: var(--radius-l);
+  margin-bottom: 32px;
+}
+.location-prompt-icon { font-size: 48px; margin-bottom: 16px; }
+.location-prompt-title {
+  font-family: var(--font-display); font-size: 20px; font-weight: 700;
+  color: var(--text-default); margin-bottom: 8px;
+}
+.location-prompt-desc { font-size: 14px; color: var(--text-subtle); margin-bottom: 20px; max-width: 400px; margin-left: auto; margin-right: auto; }
+.location-btn {
+  height: 48px; padding: 0 32px; border-radius: var(--radius-pill);
+  border: none; background: var(--brand-black); color: white;
+  font-family: var(--font-body); font-size: 15px; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.location-btn:hover { background: var(--brand-hover); }
+.location-btn:active { transform: scale(0.97); }
+.location-btn.loading { opacity: 0.7; pointer-events: none; }
+
+/* Konum Bilgisi */
+.location-info {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; background: var(--bg-subtle);
+  border-radius: var(--radius-sm); margin-bottom: 24px;
+  font-size: 13px; color: var(--text-body);
+}
+
+/* Market Listesi */
+.market-list { display: flex; flex-direction: column; gap: 12px; }
+
+.market-item {
+  display: flex; align-items: center; gap: 20px;
+  padding: 20px 24px; border: 1px solid var(--border-default);
+  border-radius: var(--radius-l);
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.market-item:hover { border-color: var(--border-neutral); transform: translateY(-1px); }
+.market-item.nearest { border-color: var(--positive); background: var(--positive-bg); }
+.market-item.nearest::after { display: none; }
+
+.mi-rank {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-subtle); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 15px; font-weight: 700;
+  color: var(--text-default); flex-shrink: 0;
+}
+.market-item.nearest .mi-rank { background: var(--positive); color: white; }
+
+.mi-logo {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: white; border: 1px solid var(--border-default);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; flex-shrink: 0;
+}
+.mi-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.mi-info { flex: 1; min-width: 0; }
+.mi-name { font-size: 17px; font-weight: 700; color: var(--text-default); font-family: var(--font-display); }
+.mi-branch { font-size: 13px; color: var(--text-subtle); margin-top: 2px; }
+.mi-address { font-size: 13px; color: var(--text-subtle); margin-top: 2px; }
+.mi-hours { font-size: 12px; color: var(--positive); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+.mi-hours-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--positive); }
+
+.mi-distance {
+  text-align: right; flex-shrink: 0;
+}
+.mi-km {
+  font-family: var(--font-display); font-size: 22px; font-weight: 700;
+  color: var(--text-default); letter-spacing: -0.02em;
+}
+.mi-km-label { font-size: 12px; color: var(--text-subtle); }
+.mi-time { font-size: 12px; color: var(--text-body); margin-top: 2px; }
+
+.mi-nav-btn {
+  height: 38px; padding: 0 18px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default); background: var(--bg-page);
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  color: var(--text-body); cursor: pointer; white-space: nowrap;
+  display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.mi-nav-btn:hover { background: var(--bg-subtle); border-color: var(--border-neutral); }
+
+/* Error */
+.location-error {
+  text-align: center; padding: 40px; background: var(--negative-bg);
+  border-radius: var(--radius-l); margin-bottom: 24px;
+}
+.location-error-icon { font-size: 36px; margin-bottom: 8px; }
+.location-error-text { font-size: 14px; color: var(--negative); }
+
+@media (max-width: 768px) {
+  .market-item { flex-wrap: wrap; gap: 12px; padding: 16px; }
+  .mi-distance { text-align: left; width: 100%; display: flex; align-items: center; gap: 12px; }
+  .mi-km { font-size: 18px; }
+  .mi-nav-btn { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — AdaFiyat</title>
+  <meta name="description" content="Log in to AdaFiyat and discover the best prices in North Cyprus.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232B0A1E'/><text x='50' y='70' text-anchor='middle' font-size='55' font-weight='bold' fill='%23D82B6A'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+
+  <!-- Minimal Header for Login Page -->
+  <header class="login-header">
+    <a href="index.html" class="logo">AdaFiyat
+    </a>
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()" aria-label="Language">EN</button>
+    <button class="dark-toggle" onclick="toggleDarkMode()" aria-label="Dark/Light Mode">
+      <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+  </header>
+
+  <main class="login-main">
+    <div class="login-card-wrapper">
+      <div class="login-card">
+        <h1 class="login-title" id="pageTitle">Welcome</h1>
+        <p class="login-subtitle" id="pageDesc">Log in to compare prices and save your favorites.</p>
+        
+        <div class="login-error" id="loginError" style="display: none;"></div>
+        
+        <form id="loginForm">
+          <div id="nameFields" style="display:none">
+            <div class="form-group">
+              <label class="form-label" for="firstName" data-i18n="firstname_label">First Name</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input type="text" id="firstName" class="form-input" placeholder="Your first name" data-i18n-ph="firstname_ph" autocomplete="given-name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lastName" data-i18n="lastname_label">Last Name</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <input type="text" id="lastName" class="form-input" placeholder="Your last name" data-i18n-ph="lastname_ph" autocomplete="family-name">
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email" data-i18n="email_label">Email Address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <input type="email" id="email" class="form-input" required placeholder="example@email.com" autocomplete="email">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="password" data-i18n="password_label">Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <input type="password" id="password" class="form-input" required placeholder="••••••••" autocomplete="current-password">
+            </div>
+          </div>
+
+          <div class="form-group" id="confirmField" style="display:none">
+            <label class="form-label" for="confirmPassword" data-i18n="confirm_label">Confirm Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <input type="password" id="confirmPassword" class="form-input" placeholder="Re-enter your password" data-i18n-ph="confirm_ph" autocomplete="new-password">
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Login
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </form>
+        
+        <div class="login-switch">
+          <span id="switchText">Don't have an account?</span>
+          <button class="switch-btn" id="switchBtn">Sign Up</button>
+        </div>
+      </div>
+      
+      <!-- Decorative Elements -->
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js?v=3"></script>
+  <script src="js/db.js?v=3"></script>
+  <script src="js/common.js"></script>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/login.js?v=2"></script>
+</body>
+</html>

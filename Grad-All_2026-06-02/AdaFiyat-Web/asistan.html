@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant — AdaFiyat</title>
+  <meta name="description" content="Ask AdaFiyat AI what you need; get the ingredients and cheapest markets.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232B0A1E'/><text x='50' y='70' text-anchor='middle' font-size='55' font-weight='bold' fill='%23D82B6A'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/asistan.css?v=3">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+        <div class="hamburger-lines"><span></span><span></span><span></span></div>
+      </button>
+      <a href="index.html" class="logo">AdaFiyat</a>
+      <nav class="header-nav">
+        <a href="index.html" class="header-link header-home">Home</a>
+        <a href="yakinimda.html" class="header-link">📍 Near Me</a>
+        <a href="asistan.html" class="header-link">🤖 Assistant</a>
+        <a href="firsat.html" class="header-link">🔥 Deals</a>
+        <button class="lang-toggle" id="langToggle" onclick="toggleLang()" aria-label="Language">EN</button>
+        <button class="dark-toggle" onclick="toggleDarkMode()" aria-label="Dark/Light Mode">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
+        <a href="sepet.html" class="header-cart" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+        </a>
+        <div class="header-user-wrapper" id="headerUserWrapper">
+          <a href="login.html" class="user-menu-btn login-btn" id="headerLoginBtn" style="text-decoration:none;">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="mobile-nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home</a>
+    <a href="asistan.html" class="mobile-nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg> Assistant</a>
+    <a href="firsat.html" class="mobile-nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> Deals</a>
+    <a href="yakinimda.html" class="mobile-nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> Near Me</a>
+  </nav>
+  <div class="toast" id="toast"></div>
+
+  <!-- CHAT -->
+  <div class="ai-container">
+    <div class="ai-header">
+      <div class="ai-title">🤖 AdaFiyat Assistant</div>
+      <div class="ai-subtitle">Tell me what you want to do — I'll find the products you need and the cheapest markets.</div>
+    </div>
+
+    <div class="ai-messages" id="aiMessages">
+      <!-- mesajlar js/asistan.js tarafından doldurulur -->
+    </div>
+
+    <div class="ai-suggestions" id="aiSuggestions">
+      <button class="ai-chip" data-q="I'm making mashed potatoes today, what do I need?">🥔 Mashed potatoes</button>
+      <button class="ai-chip" data-q="I want to remove my nail polish, what do I need?">💅 Nail polish</button>
+      <button class="ai-chip" data-q="I'm preparing breakfast, what should I buy?">🍳 Breakfast</button>
+      <button class="ai-chip" data-q="I'm cleaning the house, which products do I need?">🧹 Cleaning</button>
+    </div>
+
+    <form class="ai-input-bar" id="aiForm" autocomplete="off">
+      <input type="text" class="ai-input" id="aiInput" placeholder="Type something… (e.g. I'm making pasta)" autocomplete="off">
+      <button type="submit" class="ai-send" id="aiSend" aria-label="Send">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js?v=3"></script>
+  <script src="js/db.js?v=3"></script>
+  <script src="js/auth.js?v=9"></script>
+  <script src="js/common.js?v=11"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/asistan.js?v=10"></script>
+</body>
+
+</html>

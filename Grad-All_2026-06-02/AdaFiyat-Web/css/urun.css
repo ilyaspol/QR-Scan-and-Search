@@ -1,0 +1,375 @@
+/* ===== LAYOUT ===== */
+.urun-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+}
+
+.urun-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-subtle);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.urun-breadcrumb a { color: var(--text-link); text-decoration: none; }
+.urun-breadcrumb a:hover { text-decoration: underline; }
+
+.urun-top {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 40px;
+  min-height: 600px;
+}
+
+/* ===== IMAGE ===== */
+.urun-image-col { position: relative; align-self: start; }
+
+.urun-image-wrap {
+  position: relative;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: var(--bg-subtle);
+  aspect-ratio: 1;
+  margin-bottom: 12px;
+}
+.urun-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.06), transparent 30%);
+  pointer-events: none;
+}
+.urun-image { width: 100%; height: 100%; object-fit: cover; }
+
+.urun-badge {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  height: 26px; padding: 0 12px; border-radius: 100px;
+  font-size: 12px; font-weight: 600; display: flex; align-items: center;
+}
+
+.urun-image-actions {
+  display: flex; gap: 8px;
+}
+.urun-img-action {
+  flex: 1; height: 40px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default); background: var(--bg-page);
+  font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  color: var(--text-body); cursor: pointer; display: flex;
+  align-items: center; justify-content: center; gap: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.urun-img-action:hover { border-color: var(--border-active); background: var(--bg-subtle); }
+
+/* ===== INFO COL ===== */
+.urun-info-col {}
+
+.urun-category-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 100px;
+  background: var(--brand-purple-light); color: var(--brand-purple);
+  font-size: 12px; font-weight: 600; margin-bottom: 10px; text-decoration: none;
+}
+.urun-category-tag:hover { background: var(--brand-purple-mid); }
+
+.urun-name {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 700; color: var(--text-default);
+  letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 4px;
+}
+.urun-unit { font-size: 15px; color: var(--text-subtle); margin-bottom: 12px; }
+
+.urun-rating { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.urun-rating-score { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text-default); }
+.urun-rating-count { font-size: 13px; color: var(--text-subtle); }
+
+.urun-meta-row {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+  font-size: 13px; color: var(--text-subtle);
+}
+.urun-meta-item { display: flex; align-items: center; gap: 4px; }
+
+/* ===== PRICE HERO ===== */
+.urun-price-hero {
+  background: var(--positive-bg); border-radius: var(--radius-l);
+  padding: 20px 24px; margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.urun-price-hero-left {}
+.urun-best-label { font-size: 12px; font-weight: 600; color: var(--positive); text-transform: uppercase; letter-spacing: 0.04em; }
+.urun-best-price { font-family: var(--font-display); font-size: 36px; font-weight: 700; color: var(--positive); letter-spacing: -0.02em; }
+.urun-best-market { font-size: 14px; color: var(--text-body); margin-top: 2px; }
+.urun-price-hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.urun-savings-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 6px 14px; border-radius: 100px;
+  background: var(--lime-light); color: var(--brand-black);
+  font-size: 13px; font-weight: 600;
+}
+.urun-price-range {
+  font-size: 12px; color: var(--text-subtle); margin-top: 6px;
+}
+.urun-savings-badge + .urun-price-range {
+  margin-right: 14px;
+}
+
+/* ===== PRICE LIST TABS ===== */
+.price-tabs {
+  display: flex; gap: 0; margin-bottom: 16px;
+  border-bottom: 2px solid var(--border-default);
+}
+.price-tab {
+  padding: 10px 20px; font-family: var(--font-body);
+  font-size: 14px; font-weight: 600; color: var(--text-subtle);
+  background: none; border: none; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.price-tab:hover { color: var(--text-default); }
+.price-tab.active { color: var(--text-default); border-bottom-color: var(--brand-black); }
+
+/* ===== MARKET PRICE ROWS (PriceRunner style) ===== */
+.market-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-radius: var(--radius-m);
+  background: var(--bg-page); border: 1px solid var(--border-default);
+  margin-bottom: 8px;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.market-row:hover { border-color: var(--border-neutral); transform: translateY(-1px); }
+.market-row.cheapest { background: var(--positive-bg); border-color: rgba(27,122,74,0.2); }
+.market-row.cheapest:hover { border-color: rgba(27,122,74,0.4); }
+
+.market-row-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+
+.market-logo-wrap {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: white; border: 1px solid var(--border-default);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; flex-shrink: 0;
+}
+.market-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+.market-info { min-width: 0; }
+.market-name { font-size: 15px; font-weight: 600; color: var(--text-default); }
+.market-stock { font-size: 12px; color: var(--positive); display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+.market-stock-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--positive); flex-shrink: 0; }
+
+.market-row-center { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 16px; }
+.market-diff { font-size: 12px; font-weight: 600; }
+.market-diff.cheapest { color: var(--positive); }
+.market-diff.more { color: var(--negative); }
+
+.market-row-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+
+.market-price-block { text-align: right; }
+.market-old-price { font-size: 12px; color: var(--text-disabled); text-decoration: line-through; }
+.market-current-price { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--text-default); }
+.market-row.cheapest .market-current-price { color: var(--positive); }
+
+.market-go-btn {
+  height: 38px; padding: 0 20px; border-radius: var(--radius-pill);
+  border: none; background: var(--brand-black); color: white;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+.market-go-btn:hover { background: var(--brand-hover); }
+.market-go-btn:active { transform: scale(0.97); }
+
+.show-all-btn {
+  width: 100%; padding: 12px; margin-top: 4px; margin-bottom: 32px;
+  border: 1px solid var(--border-default); border-radius: var(--radius-sm);
+  background: var(--bg-page); font-family: var(--font-body);
+  font-size: 14px; font-weight: 600; color: var(--text-body);
+  cursor: pointer; transition: background 0.2s ease;
+}
+.show-all-btn:hover { background: var(--bg-subtle); }
+
+/* ===== SECTIONS ===== */
+.section-divider { height: 1px; background: var(--border-default); margin: 40px 0; }
+
+.section-title-lg {
+  font-family: var(--font-display); font-size: 22px; font-weight: 700;
+  color: var(--text-default); letter-spacing: -0.02em; margin-bottom: 8px;
+}
+.section-desc { font-size: 14px; color: var(--text-subtle); margin-bottom: 20px; line-height: 1.6; }
+
+/* ===== SVG CHART (PriceRunner style) ===== */
+.chart-container {
+  background: var(--bg-container); border-radius: var(--radius-l);
+  padding: 24px; position: relative;
+}
+.chart-tabs {
+  display: flex; gap: 0; margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-default);
+}
+.chart-tab {
+  padding: 8px 16px; font-family: var(--font-body);
+  font-size: 13px; font-weight: 600; color: var(--text-subtle);
+  background: none; border: none; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.chart-tab:hover { color: var(--text-default); }
+.chart-tab.active { color: var(--brand-black); border-bottom-color: var(--brand-black); }
+
+.svg-chart-wrap {
+  position: relative; width: 100%; height: 200px;
+}
+.svg-chart { width: 100%; height: 100%; }
+.svg-chart .grid-line { stroke: var(--border-default); stroke-width: 1; stroke-dasharray: 4 4; }
+.svg-chart .axis-label { fill: var(--text-disabled); font-size: 11px; font-family: var(--font-body); }
+.svg-chart .chart-line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.svg-chart .chart-area { opacity: 0.08; }
+.svg-chart .chart-dot {
+  r: 4; fill: white; stroke-width: 2.5;
+  opacity: 0; transition: opacity 0.15s ease;
+  cursor: pointer;
+}
+.svg-chart .chart-dot:hover { opacity: 1; }
+.svg-chart .chart-dot-bg { r: 8; fill: transparent; cursor: pointer; }
+.svg-chart .chart-dot-bg:hover + .chart-dot { opacity: 1; }
+/* Güncel fiyat noktası: her zaman görünür, dolu (renk inline style ile gelir) */
+.svg-chart .chart-dot-current { opacity: 1; r: 4.5; }
+
+.chart-tooltip {
+  position: absolute; padding: 8px 12px; border-radius: 8px;
+  background: var(--brand-black); color: white;
+  font-size: 12px; font-weight: 600; pointer-events: none;
+  opacity: 0; transition: opacity 0.15s ease;
+  white-space: nowrap; z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.chart-tooltip::after {
+  content: ''; position: absolute; bottom: -5px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent; border-right: 5px solid transparent;
+  border-top: 5px solid var(--brand-black);
+}
+.chart-tooltip.visible { opacity: 1; }
+
+.chart-legend {
+  display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px;
+}
+.chart-legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--text-body); cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.chart-legend-item.dimmed { opacity: 0.3; }
+.chart-legend-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+
+.history-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-top: 20px;
+}
+.history-stat {
+  background: var(--bg-page); border-radius: var(--radius-sm);
+  padding: 16px; text-align: center;
+  border: 1px solid var(--border-default);
+}
+.history-stat-value {
+  font-family: var(--font-display); font-size: 22px; font-weight: 700;
+  color: var(--text-default); letter-spacing: -0.02em;
+}
+.history-stat-label { font-size: 12px; color: var(--text-subtle); margin-top: 4px; }
+.history-stat-value.positive { color: var(--positive); }
+.history-stat-value.negative { color: var(--negative); }
+
+/* ===== ADD TO CART BUTTON ===== */
+.add-cart-btn {
+  width: 100%; height: 48px; border-radius: var(--radius-sm);
+  border: none; background: var(--brand-pink); color: white;
+  font-family: var(--font-body); font-size: 15px; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.2s ease, transform 0.1s ease;
+  margin-top: 16px;
+}
+.add-cart-btn:hover { background: #f05a7a; }
+.add-cart-btn:active { transform: scale(0.98); }
+.add-cart-btn.added { background: var(--positive); }
+.add-cart-btn.added:hover { background: #157a42; }
+
+/* ===== PRODUCT DETAILS ===== */
+.product-details-text {
+  font-size: 15px; color: var(--text-body); line-height: 1.7;
+  max-width: 700px;
+}
+
+/* ===== FEATURES TABLE ===== */
+.features-table {
+  width: 100%; border-collapse: collapse; margin-top: 16px;
+}
+.features-table tr { border-bottom: 1px solid var(--border-default); }
+.features-table td {
+  padding: 12px 0; font-size: 14px; vertical-align: top;
+}
+.features-table td:first-child {
+  color: var(--text-subtle); font-weight: 500; width: 180px; padding-right: 24px;
+}
+.features-table td:last-child { color: var(--text-default); font-weight: 500; }
+
+.view-all-specs {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 12px; font-size: 14px; font-weight: 600;
+  color: var(--text-link); text-decoration: none; cursor: pointer;
+}
+.view-all-specs:hover { text-decoration: underline; }
+
+/* ===== RELATED PRODUCTS ===== */
+.related-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+
+/* ===== FEEDBACK ===== */
+.feedback-box {
+  background: var(--bg-container); border-radius: var(--radius-l);
+  padding: 24px; text-align: center;
+}
+.feedback-text { font-size: 14px; color: var(--text-body); margin-bottom: 12px; }
+.feedback-btn {
+  height: 38px; padding: 0 20px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default); background: var(--bg-page);
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  color: var(--text-body); cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.feedback-btn:hover { background: var(--bg-subtle); border-color: var(--border-neutral); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .urun-top { grid-template-columns: 1fr; gap: 24px; }
+  .urun-image-col { position: relative; top: 0; z-index: 5; }
+  .urun-name { font-size: 22px; }
+  .urun-best-price { font-size: 28px; }
+  .related-grid { grid-template-columns: repeat(2, 1fr); }
+  .market-go-btn { padding: 0 14px; font-size: 12px; }
+  .urun-price-hero { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .urun-price-hero-right {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .urun-savings-badge + .urun-price-range {
+    margin-right: 0;
+    margin-left: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .market-row { flex-wrap: wrap; gap: 12px; padding: 14px 16px; }
+  .market-row-center { display: none; }
+  .market-row-right { width: 100%; justify-content: space-between; }
+  .features-table td:first-child { width: 120px; }
+}

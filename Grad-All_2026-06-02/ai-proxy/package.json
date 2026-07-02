@@ -1,0 +1,7 @@
+{
+  "name": "adafiyat-ai-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AdaFiyat AI assistant proxy (Google Gemini) — keeps API key secret",
+  "engines": { "node": ">=18" }
+}

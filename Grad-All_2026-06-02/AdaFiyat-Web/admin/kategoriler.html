@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Management — AdaFiyat Admin</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232B0A1E'/><text x='50' y='70' text-anchor='middle' font-size='55' font-weight='bold' fill='%23D82B6A'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/kategoriler.css">
+</head>
+
+<body>
+
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-logo">AdaFiyat<span class="admin-badge">ADMIN</span></div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-title">General</div>
+    <a href="index.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+      </svg> Dashboard</a>
+    <div class="sidebar-section-title">Management</div>
+    <a href="urunler.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <path d="M16 10a4 4 0 01-8 0" />
+      </svg> Products</a>
+    <a href="kategoriler.html" class="sidebar-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" y1="6" x2="21" y2="6" />
+        <line x1="8" y1="12" x2="21" y2="12" />
+        <line x1="8" y1="18" x2="21" y2="18" />
+        <line x1="3" y1="6" x2="3.01" y2="6" />
+        <line x1="3" y1="12" x2="3.01" y2="12" />
+        <line x1="3" y1="18" x2="3.01" y2="18" />
+      </svg> Categories</a>
+
+    <a href="raporlar.html" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      Price Reports
+    </a>
+    <div class="sidebar-divider"></div>
+    <a href="../index.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+        <polyline points="15 3 21 3 21 9" />
+        <line x1="10" y1="14" x2="21" y2="3" />
+      </svg> View Site</a>
+    <div class="sidebar-bottom">
+      <button class="logout-btn" onclick="AdminAuth.logout()"><svg width="16" height="16" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4" />
+          <polyline points="16 17 21 12 16 7" />
+          <line x1="21" y1="12" x2="9" y2="12" />
+        </svg> Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-page-header">
+      <div>
+        <h1 class="admin-page-title">Category Management</h1>
+        <p style="font-size:14px;color:var(--text-subtle)">Add, edit or remove categories.</p>
+      </div>
+      <button class="btn btn-primary" onclick="openModal()">+ New Category</button>
+    </div>
+
+    <div class="cat-list" id="catList">
+      <div style="text-align:center;padding:40px;color:var(--text-disabled)">Loading...</div>
+    </div>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="catModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Add New Category</div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="catForm">
+          <input type="hidden" id="editCatId">
+          <div class="form-group">
+            <label class="form-label">Category Name *</label>
+            <input type="text" class="form-input" id="cName" required placeholder="Dairy Products" oninput="autoSlug()">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Slug *</label>
+              <input type="text" class="form-input" id="cSlug" required placeholder="dairy-products">
+              <div class="form-hint">Used in URL (auto-generated)</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Order</label>
+              <input type="number" class="form-input" id="cOrder" placeholder="1" min="1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Icon</label>
+            <input type="text" class="form-input" id="cIcon" placeholder="🥛" style="font-size:20px">
+            <div class="emoji-picker">
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🥛')">🥛</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🥩')">🥩</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🥬')">🥬</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🥤')">🥤</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🌾')">🌾</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🧹')">🧹</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🍫')">🍫</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🍞')">🍞</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🧀')">🧀</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🍎')">🍎</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('☕')">☕</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🧴')">🧴</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('👶')">👶</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🐱')">🐱</button>
+              <button type="button" class="emoji-btn" onclick="pickEmoji('🧊')">🧊</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-input" id="cActive" style="cursor:pointer">
+              <option value="true">Active</option>
+              <option value="false">Inactive</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveCategory()" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/admin/admin-auth.js"></script>
+  <script>
+    let categories = [];
+    let productCounts = {};
+
+    AdminAuth.requireAdmin(async () => { await loadCategories(); });
+
+    async function loadCategories() {
+      const [catSnap, prodSnap] = await Promise.all([
+        db.collection('categories').orderBy('order').get(),
+        db.collection('products').get()
+      ]);
+
+      categories = catSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+      // Kategori başına ürün sayısı
+      productCounts = {};
+      prodSnap.forEach(d => {
+        const cat = d.data().category;
+        if (cat) productCounts[cat] = (productCounts[cat] || 0) + 1;
+      });
+
+      const list = document.getElementById('catList');
+      if (!categories.length) {
+        list.innerHTML = '<div style="text-align:center;padding:60px;color:var(--text-disabled)"><div style="font-size:40px;margin-bottom:8px">📁</div>No categories added yet</div>';
+        return;
+      }
+
+      list.innerHTML = categories.map(c => `
+        <div class="cat-item">
+          <div class="cat-icon">${c.icon || '📦'}</div>
+          <div class="cat-info">
+            <div class="cat-name">${c.name}</div>
+            <div class="cat-slug">${c.slug}</div>
+            <div class="cat-meta">Order: ${c.order || '—'} · ${productCounts[c.slug] || 0} products · ${c.active === false ? '<span style="color:var(--negative)">Inactive</span>' : '<span style="color:var(--positive)">Active</span>'}</div>
+          </div>
+          <div class="cat-actions">
+            <button class="btn btn-sm btn-secondary" onclick="editCategory('${c.id}')">Edit</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteCategory('${c.id}', '${c.name.replace(/'/g, "\\'")}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openModal() {
+      document.getElementById('editCatId').value = '';
+      document.getElementById('modalTitle').textContent = 'Add New Category';
+      document.getElementById('catForm').reset();
+      document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById('catModal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('catModal').classList.remove('open'); }
+
+    function pickEmoji(emoji) {
+      document.getElementById('cIcon').value = emoji;
+      document.querySelectorAll('.emoji-btn').forEach(b => {
+        b.classList.toggle('selected', b.textContent.trim() === emoji);
+      });
+    }
+
+    function autoSlug() {
+      const name = document.getElementById('cName').value;
+      const editId = document.getElementById('editCatId').value;
+      if (editId) return; // Düzenleme modunda slug değiştirme
+      const slug = name.toLowerCase()
+        .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u')
+        .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      document.getElementById('cSlug').value = slug;
+    }
+
+    function editCategory(id) {
+      const c = categories.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('editCatId').value = id;
+      document.getElementById('modalTitle').textContent = 'Edit Category';
+      document.getElementById('cName').value = c.name || '';
+      document.getElementById('cSlug').value = c.slug || '';
+      document.getElementById('cIcon').value = c.icon || '';
+      document.getElementById('cOrder').value = c.order || '';
+      document.getElementById('cActive').value = c.active === false ? 'false' : 'true';
+      document.querySelectorAll('.emoji-btn').forEach(b => {
+        b.classList.toggle('selected', b.textContent.trim() === c.icon);
+      });
+      document.getElementById('catModal').classList.add('open');
+    }
+
+    async function saveCategory() {
+      const btn = document.getElementById('saveBtn');
+      btn.disabled = true; btn.textContent = 'Saving...';
+
+      try {
+        const editId = document.getElementById('editCatId').value;
+        const data = {
+          name: document.getElementById('cName').value.trim(),
+          slug: document.getElementById('cSlug').value.trim(),
+          icon: document.getElementById('cIcon').value.trim(),
+          order: parseInt(document.getElementById('cOrder').value) || 1,
+          active: document.getElementById('cActive').value !== 'false'
+        };
+
+        if (!data.name || !data.slug) {
+          showToast('Category name and slug are required!', 'error');
+          btn.disabled = false; btn.textContent = 'Save';
+          return;
+        }
+
+        if (editId) {
+          await db.collection('categories').doc(editId).update(data);
+        } else {
+          await db.collection('categories').add(data);
+        }
+
+        closeModal();
+        showToast(editId ? 'Category updated!' : 'Category added!', 'success');
+        await loadCategories();
+      } catch (err) {
+        showToast('Error: ' + err.message, 'error');
+      }
+
+      btn.disabled = false; btn.textContent = 'Save';
+    }
+
+    async function deleteCategory(id, name) {
+      const count = productCounts[categories.find(c => c.id === id)?.slug] || 0;
+      const msg = count > 0
+        ? `Category "${name}" contains ${count} products. Are you sure you want to delete it anyway?`
+        : `Are you sure you want to delete category "${name}"?`;
+      if (!confirm(msg)) return;
+
+      try {
+        await db.collection('categories').doc(id).delete();
+        showToast('Category deleted.', 'success');
+        await loadCategories();
+      } catch (err) { showToast('Delete error: ' + err.message, 'error'); }
+    }
+
+    function showToast(message, type) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast show' + (type ? ' ' + type : '');
+      setTimeout(() => toast.className = 'toast', 2500);
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management — AdaFiyat Admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%232B0A1E'/><text x='50' y='70' text-anchor='middle' font-size='55' font-weight='bold' fill='%23D82B6A'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/urunler.css">
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-logo">AdaFiyat
+      <span class="admin-badge">ADMIN</span>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section-title">General</div>
+    <a href="index.html" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </a>
+    <div class="sidebar-section-title">Management</div>
+    <a href="urunler.html" class="sidebar-link active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Products
+    </a>
+    <a href="kategoriler.html" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Categories
+    </a>
+
+    <a href="raporlar.html" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      Price Reports
+    </a>
+    <div class="sidebar-divider"></div>
+    <a href="../index.html" class="sidebar-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      View Site
+    </a>
+    <div class="sidebar-bottom">
+      <button class="logout-btn" onclick="AdminAuth.logout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+    <div class="admin-page-header">
+      <div>
+        <h1 class="admin-page-title">Product Management</h1>
+        <p style="font-size:14px;color:var(--text-subtle)">Add, edit, update prices or bulk import products via CSV.</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-secondary" onclick="openCSVModal()">📄 Import CSV</button>
+        <button class="btn btn-primary" onclick="openProductModal()">+ New Product</button>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="toolbar-search">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><line x1="11" y1="11" x2="15" y2="15"/></svg>
+        <input type="text" placeholder="Search products..." id="searchInput" oninput="filterTable()">
+      </div>
+      <select class="form-select" style="width:180px;height:40px" id="filterCategory" onchange="filterTable()">
+        <option value="">All Categories</option>
+      </select>
+    </div>
+
+    <!-- Products Table -->
+    <div class="admin-card">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Barcode</th>
+            <th>Price Range</th>
+            <th>Status</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody">
+          <tr><td colspan="6" style="text-align:center;color:var(--text-disabled);padding:40px">Loading...</td></tr>
+        </tbody>
+      </table>
+      <div class="table-count" id="tableCount"></div>
+    </div>
+  </main>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Add New Product</div>
+        <button class="modal-close" onclick="closeProductModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm">
+          <input type="hidden" id="editProductId">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Product Name *</label>
+              <input type="text" class="form-input" id="pName" required placeholder="Fresh Milk">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Unit</label>
+              <input type="text" class="form-input" id="pUnit" placeholder="1 Liter">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Category *</label>
+              <select class="form-select" id="pCategory" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Barcode</label>
+              <input type="text" class="form-input" id="pBarcode" placeholder="8690000000001">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group" style="grid-column: span 2">
+              <label class="form-label">Image URL</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" class="form-input" id="pImage" placeholder="https://images.unsplash.com/..." style="flex: 1;">
+                <input type="file" id="pImageFile" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                <button type="button" class="btn btn-secondary" onclick="document.getElementById('pImageFile').click()" style="height: 40px; white-space: nowrap;">
+                  📸 Upload Image
+                </button>
+              </div>
+              <div id="uploadStatus" style="font-size: 12px; margin-top: 4px; display: none;"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Tag</label>
+              <select class="form-select" id="pTag">
+                <option value="">None</option>
+                <option value="indirimli">On Sale</option>
+                <option value="en-ucuz">Cheapest</option>
+                <option value="yeni">New</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Badge</label>
+              <select class="form-select" id="pBadge">
+                <option value="">None</option>
+                <option value="popular">Popular</option>
+                <option value="sale">Price Drop</option>
+                <option value="stock">In Stock</option>
+              </select>
+            </div>
+          </div>
+
+
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeProductModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProduct()" id="saveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK PRICE MODAL -->
+  <div class="modal-overlay" id="quickPriceModal">
+    <div class="modal" style="max-width: 500px">
+      <div class="modal-header">
+        <div class="modal-title" id="quickPriceTitle">Update Prices</div>
+        <button class="modal-close" onclick="closeQuickPriceModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="quickPriceForm">
+          <input type="hidden" id="quickPriceProductId">
+          <div style="margin-bottom: 16px; display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--bg-page); border-radius: var(--radius-m)">
+            <img src="" id="quickPriceProductImg" style="width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: white" alt="">
+            <div>
+              <div id="quickPriceProductName" style="font-weight: 700; font-size: 15px"></div>
+              <div id="quickPriceProductUnit" style="font-size: 13px; color: var(--text-disabled)"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Market Prices (₺)</label>
+            <div class="form-hint">Empty market prices will be deleted.</div>
+            <div class="price-inputs" id="quickPriceInputs">
+              <!-- Dinamik olarak doldurulacak -->
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeQuickPriceModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveQuickPrices()" id="quickPriceSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CSV MODAL -->
+  <div class="modal-overlay" id="csvModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Import via CSV</div>
+        <button class="modal-close" onclick="closeCSVModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="csv-zone" onclick="document.getElementById('csvFile').click()">
+          <div class="csv-zone-icon">📄</div>
+          <div class="csv-zone-text">Drag and drop your CSV file or click</div>
+          <div class="csv-zone-hint">Format: name, unit, category, barcode, image, market1_price, market2_price, ...</div>
+        </div>
+        <input type="file" id="csvFile" accept=".csv" style="display:none" onchange="handleCSVUpload(this)">
+        <div id="csvPreview" style="margin-top:16px"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeCSVModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="importCSV()" id="importBtn" style="display:none">Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal" style="max-width:420px">
+      <div class="modal-header">
+        <div class="modal-title">Delete Product</div>
+        <button class="modal-close" onclick="closeDeleteModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-body)">Are you sure you want to delete this product?</p>
+        <p style="font-weight:700;margin-top:8px" id="deleteProductName"></p>
+        <p style="font-size:13px;color:var(--text-subtle);margin-top:8px">This action cannot be undone. All price records for this product will also be deleted.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmDelete()" id="deleteBtn">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/admin/admin-auth.js"></script>
+  <script>
+    // ===== STATE =====
+    let allProducts = [];
+    let allMarkets = {};
+    let allCategories = [];
+    let allPrices = {}; // { productId: { marketId: { price, oldPrice } } }
+    let deleteTargetId = null;
+    let csvData = null;
+
+    // ===== AUTH CHECK =====
+    AdminAuth.requireAdmin(async () => {
+      await loadAllData();
+    });
+
+    // ===== DATA =====
+    async function loadAllData() {
+      try {
+        // Paralel yükleme
+        const [productsSnap, marketsSnap, categoriesSnap, pricesSnap] = await Promise.all([
+          db.collection('products').orderBy('updatedAt', 'desc').get(),
+          db.collection('markets').get(),
+          db.collection('categories').get(),
+          db.collection('prices').get()
+        ]);
+
+        allProducts = productsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        allMarkets = {};
+        marketsSnap.forEach(d => allMarkets[d.id] = d.data());
+        allCategories = categoriesSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        allPrices = {};
+        pricesSnap.forEach(d => {
+          const p = d.data();
+          if (!allPrices[p.productId]) allPrices[p.productId] = {};
+          allPrices[p.productId][p.marketId] = { price: p.price, oldPrice: p.oldPrice || null, docId: d.id };
+        });
+
+        // Kategori filtre dropdown
+        const catSelect = document.getElementById('filterCategory');
+        catSelect.innerHTML = '<option value="">All Categories</option>' +
+          allCategories.map(c => `<option value="${c.slug}">${c.icon} ${c.name}</option>`).join('');
+
+        // Modal kategori dropdown
+        const pCatSelect = document.getElementById('pCategory');
+        pCatSelect.innerHTML = '<option value="">Select...</option>' +
+          allCategories.map(c => `<option value="${c.slug}">${c.icon} ${c.name}</option>`).join('');
+
+        renderTable();
+      } catch (err) {
+        console.error('Data loading error:', err);
+        showToast('Failed to load data!', 'error');
+      }
+    }
+
+    // ===== TABLE =====
+    function renderTable() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const catFilter = document.getElementById('filterCategory').value;
+
+      let filtered = allProducts.filter(p => {
+        if (search && !p.name.toLowerCase().includes(search) && !(p.barcode || '').includes(search)) return false;
+        if (catFilter && p.category !== catFilter) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('productTableBody');
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-state-icon">📦</div><div class="empty-state-text">Product not found</div></div></td></tr>`;
+        document.getElementById('tableCount').textContent = '';
+        return;
+      }
+
+      const catMap = {};
+      allCategories.forEach(c => catMap[c.slug] = c);
+
+      tbody.innerHTML = filtered.map(p => {
+        const pp = allPrices[p.id] || {};
+        const priceVals = Object.values(pp).map(v => v.price).filter(Boolean);
+        const minP = priceVals.length ? Math.min(...priceVals).toFixed(2) : '—';
+        const maxP = priceVals.length ? Math.max(...priceVals).toFixed(2) : '—';
+        const cat = catMap[p.category];
+        const imgSrc = (p.image && p.image.startsWith('http')) ? p.image : `../${p.image || 'assets/placeholder.png'}`;
+        const displayBarcode = p.barcode || (/^\\d+$/.test(p.id) ? p.id : '—');
+
+        return `<tr>
+          <td>
+            <div class="table-product">
+              <img src="${imgSrc}" class="table-product-img" alt="${p.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><rect fill=%22%23f0eced%22 width=%2240%22 height=%2240%22 rx=%228%22/></svg>'">
+              <div>
+                <div style="font-weight:600">${p.name}</div>
+                <div style="font-size:12px;color:var(--text-disabled)">${p.unit || ''}</div>
+              </div>
+            </div>
+          </td>
+          <td>${cat ? cat.icon + ' ' + cat.name : p.category || '—'}</td>
+          <td style="font-family:monospace;font-size:12px;color:var(--text-subtle)">${displayBarcode}</td>
+          <td><span class="price-tag">₺${minP}${minP !== maxP ? ' — ₺' + maxP : ''}</span></td>
+          <td><span class="table-badge ${p.active === false ? 'inactive' : 'active'}">${p.active === false ? 'Inactive' : 'Active'}</span></td>
+          <td style="text-align:right">
+            <div class="table-actions">
+              <button class="btn btn-sm btn-secondary" style="background-color: var(--positive-bg); color: var(--positive); border-color: var(--positive)" onclick="openQuickPriceModal('${p.id}')">Prices</button>
+              <button class="btn btn-sm btn-secondary" onclick="editProduct('${p.id}')">Edit</button>
+              <button class="btn btn-sm btn-danger" onclick="openDeleteModal('${p.id}', '${p.name.replace(/'/g, "\\'")}')">Delete</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('tableCount').textContent = `${filtered.length} / ${allProducts.length} products`;
+    }
+
+    function filterTable() { renderTable(); }
+
+    // ===== PRODUCT MODAL =====
+    function openProductModal(product) {
+      document.getElementById('editProductId').value = '';
+      document.getElementById('modalTitle').textContent = 'Add New Product';
+      document.getElementById('productForm').reset();
+      document.getElementById('uploadStatus').style.display = 'none';
+      document.getElementById('uploadStatus').textContent = '';
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('open');
+      document.getElementById('uploadStatus').style.display = 'none';
+      document.getElementById('uploadStatus').textContent = '';
+    }
+
+    async function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      let apiKey = localStorage.getItem('imgbb_api_key') || '1dfce9993daf3cfeeeb9b9ef25c4dea2';
+
+      const statusEl = document.getElementById('uploadStatus');
+      statusEl.style.display = 'block';
+      statusEl.style.color = 'var(--text-disabled)';
+      statusEl.textContent = '⏱️ Uploading image...';
+
+      const formData = new FormData();
+      formData.append('image', file);
+
+      try {
+        const response = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          const imageUrl = result.data.url;
+          document.getElementById('pImage').value = imageUrl;
+          statusEl.style.color = 'var(--positive)';
+          statusEl.textContent = '✅ Image uploaded successfully!';
+          showToast('Image uploaded successfully!', 'success');
+        } else {
+          throw new Error(result.error ? result.error.message : 'Upload failed.');
+        }
+      } catch (err) {
+        console.error('Image upload error:', err);
+        statusEl.style.color = 'var(--negative)';
+        statusEl.textContent = '❌ Upload error: ' + err.message;
+        showToast('Failed to upload image: ' + err.message, 'error');
+        if (err.message.toLowerCase().includes('api key') || err.message.toLowerCase().includes('invalid')) {
+          localStorage.removeItem('imgbb_api_key');
+        }
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+
+
+    function editProduct(id) {
+      const p = allProducts.find(x => x.id === id);
+      if (!p) return;
+
+      document.getElementById('uploadStatus').style.display = 'none';
+      document.getElementById('uploadStatus').textContent = '';
+
+      document.getElementById('editProductId').value = id;
+      document.getElementById('modalTitle').textContent = 'Edit Product';
+      document.getElementById('pName').value = p.name || '';
+      document.getElementById('pUnit').value = p.unit || '';
+      document.getElementById('pCategory').value = p.category || '';
+      document.getElementById('pBarcode').value = p.barcode || (/^\d+$/.test(p.id) ? p.id : '');
+      document.getElementById('pImage').value = p.image || '';
+      document.getElementById('pTag').value = p.tag || '';
+      document.getElementById('pBadge').value = p.badge || '';
+
+
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    async function saveProduct() {
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      try {
+        const editId = document.getElementById('editProductId').value;
+        const productData = {
+          name: document.getElementById('pName').value.trim(),
+          unit: document.getElementById('pUnit').value.trim(),
+          category: document.getElementById('pCategory').value,
+          barcode: document.getElementById('pBarcode').value.trim(),
+          image: document.getElementById('pImage').value.trim(),
+          rating: editId ? (allProducts.find(x => x.id === editId)?.rating || 4.0) : 4.0,
+          tag: document.getElementById('pTag').value || null,
+          badge: document.getElementById('pBadge').value || null,
+          active: true,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        if (!productData.name || !productData.category) {
+          showToast('Product name and category are required!', 'error');
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save';
+          return;
+        }
+
+        let productId;
+        if (editId) {
+          await db.collection('products').doc(editId).update(productData);
+          productId = editId;
+        } else {
+          productData.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+          const ref = await db.collection('products').add(productData);
+          productId = ref.id;
+        }
+
+
+
+        closeProductModal();
+        showToast(editId ? 'Product updated!' : 'Product added!', 'success');
+        await loadAllData();
+      } catch (err) {
+        console.error('Save error:', err);
+        showToast('Error: ' + err.message, 'error');
+      }
+
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save';
+    }
+
+    // ===== DELETE =====
+    function openDeleteModal(id, name) {
+      deleteTargetId = id;
+      document.getElementById('deleteProductName').textContent = name;
+      document.getElementById('deleteModal').classList.add('open');
+    }
+
+    function closeDeleteModal() {
+      document.getElementById('deleteModal').classList.remove('open');
+      deleteTargetId = null;
+    }
+
+    async function confirmDelete() {
+      if (!deleteTargetId) return;
+      const btn = document.getElementById('deleteBtn');
+      btn.disabled = true;
+      btn.textContent = 'Deleting...';
+
+      try {
+        // Ürünü sil
+        await db.collection('products').doc(deleteTargetId).delete();
+
+        // İlgili fiyatları sil
+        const pricesSnap = await db.collection('prices').where('productId', '==', deleteTargetId).get();
+        const batch = db.batch();
+        pricesSnap.forEach(d => batch.delete(d.ref));
+        if (!pricesSnap.empty) await batch.commit();
+
+        closeDeleteModal();
+        showToast('Product deleted.', 'success');
+        await loadAllData();
+      } catch (err) {
+        console.error('Delete error:', err);
+        showToast('Delete failed: ' + err.message, 'error');
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Yes, Delete';
+    }
+
+    // ===== CSV IMPORT =====
+    function openCSVModal() {
+      csvData = null;
+      document.getElementById('csvFile').value = '';
+      document.getElementById('csvPreview').innerHTML = '';
+      document.getElementById('importBtn').style.display = 'none';
+      document.getElementById('csvModal').classList.add('open');
+    }
+
+    function closeCSVModal() {
+      document.getElementById('csvModal').classList.remove('open');
+    }
+
+    function handleCSVUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result;
+        const lines = text.split('\n').filter(l => l.trim());
+        if (lines.length < 2) {
+          showToast('CSV file is empty or invalid!', 'error');
+          return;
+        }
+
+        const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+        const rows = lines.slice(1).map(line => {
+          const vals = line.split(',').map(v => v.trim());
+          const obj = {};
+          headers.forEach((h, i) => obj[h] = vals[i] || '');
+          return obj;
+        });
+
+        csvData = rows;
+
+        // Önizleme
+        const preview = document.getElementById('csvPreview');
+        preview.innerHTML = `
+          <div style="font-size:14px;font-weight:600;margin-bottom:8px">${rows.length} products found</div>
+          <div style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-sm)">
+            <table class="admin-table" style="font-size:12px">
+              <thead><tr>${headers.slice(0, 5).map(h => `<th>${h}</th>`).join('')}</tr></thead>
+              <tbody>${rows.slice(0, 5).map(r =>
+                `<tr>${headers.slice(0, 5).map(h => `<td>${r[h] || ''}</td>`).join('')}</tr>`
+              ).join('')}</tbody>
+            </table>
+          </div>
+          ${rows.length > 5 ? `<div style="font-size:12px;color:var(--text-disabled);margin-top:4px">...and ${rows.length - 5} more products</div>` : ''}
+        `;
+
+        document.getElementById('importBtn').style.display = 'inline-flex';
+      };
+      reader.readAsText(file);
+    }
+
+    async function importCSV() {
+      if (!csvData || !csvData.length) return;
+      const btn = document.getElementById('importBtn');
+      btn.disabled = true;
+      btn.textContent = 'Importing...';
+
+      let success = 0;
+      let errors = 0;
+
+      for (const row of csvData) {
+        try {
+          const name = row['isim'] || row['name'] || row['ürün'] || '';
+          if (!name) { errors++; continue; }
+
+          const productData = {
+            name: name,
+            unit: row['birim'] || row['unit'] || '',
+            category: row['kategori'] || row['category'] || '',
+            barcode: row['barkod'] || row['barcode'] || '',
+            image: row['gorsel'] || row['image'] || '',
+            rating: parseFloat(row['puan'] || row['rating']) || 4.0,
+            active: true,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+
+          const ref = await db.collection('products').add(productData);
+
+          // Market fiyatlarını kontrol et
+          const marketIds = Object.keys(allMarkets);
+          for (const mId of marketIds) {
+            const m = allMarkets[mId];
+            const priceVal = parseFloat(row[mId] || row[m.name.toLowerCase()] || '');
+            if (priceVal > 0) {
+              await db.collection('prices').add({
+                productId: ref.id,
+                marketId: mId,
+                price: priceVal,
+                oldPrice: null,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+              });
+            }
+          }
+
+          success++;
+        } catch (err) {
+          errors++;
+          console.error('CSV row error:', err);
+        }
+      }
+
+      closeCSVModal();
+      showToast(`${success} products added${errors > 0 ? ', ' + errors + ' errors' : ''}`, success > 0 ? 'success' : 'error');
+      await loadAllData();
+
+      btn.disabled = false;
+      btn.textContent = 'Import';
+    }
+
+    // ===== QUICK PRICE MODAL =====
+    function openQuickPriceModal(productId) {
+      const p = allProducts.find(x => x.id === productId);
+      if (!p) return;
+
+      document.getElementById('quickPriceProductId').value = productId;
+      document.getElementById('quickPriceProductName').textContent = p.name || '';
+      document.getElementById('quickPriceProductUnit').textContent = p.unit || '';
+      document.getElementById('quickPriceProductImg').src = p.image ? '../' + p.image : '../assets/placeholder.png';
+      document.getElementById('quickPriceProductImg').onerror = function() {
+        this.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><rect fill="%23f0eced" width="48" height="48" rx="8"/></svg>';
+      };
+
+      // Fiyat inputlarını oluştur
+      const container = document.getElementById('quickPriceInputs');
+      const prices = allPrices[productId] || {};
+      
+      container.innerHTML = Object.entries(allMarkets).map(([id, m]) => {
+        const val = prices && prices[id] ? prices[id].price : '';
+        return `<div class="price-input-row">
+          <img src="../assets/logos/${m.logo}" alt="${m.name}" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22><rect fill=%22%23f0eced%22 width=%2224%22 height=%2224%22 rx=%224%22/></svg>'">
+          <span class="market-name">${m.name}</span>
+          <input type="number" step="0.01" min="0" placeholder="0.00" data-market="${id}" value="${val || ''}">
+        </div>`;
+      }).join('');
+
+      document.getElementById('quickPriceModal').classList.add('open');
+    }
+
+    function closeQuickPriceModal() {
+      document.getElementById('quickPriceModal').classList.remove('open');
+    }
+
+    async function saveQuickPrices() {
+      const saveBtn = document.getElementById('quickPriceSaveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      try {
+        const productId = document.getElementById('quickPriceProductId').value;
+        const priceInputs = document.querySelectorAll('#quickPriceInputs input[data-market]');
+        
+        for (const input of priceInputs) {
+          const marketId = input.dataset.market;
+          const price = parseFloat(input.value);
+          const existing = allPrices[productId] && allPrices[productId][marketId];
+
+          if (price > 0) {
+            const priceData = {
+              productId: productId,
+              marketId: marketId,
+              price: price,
+              // Eski fiyatı yalnızca fiyat DÜŞTÜĞÜNDE (indirim) sakla; artış/aynıysa null
+              oldPrice: (existing && price < existing.price) ? existing.price : null,
+              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            if (existing && existing.docId) {
+              if (existing.price !== price) {
+                await db.collection('prices').doc(existing.docId).update(priceData);
+              }
+            } else {
+              await db.collection('prices').add(priceData);
+            }
+          } else if (existing && existing.docId) {
+            await db.collection('prices').doc(existing.docId).delete();
+          }
+        }
+
+        closeQuickPriceModal();
+        showToast('Prices updated!', 'success');
+        await loadAllData();
+      } catch (err) {
+        console.error('Price save error:', err);
+        showToast('Error: ' + err.message, 'error');
+      }
+
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'Save';
+    }
+
+    // ===== TOAST =====
+    function showToast(message, type) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast show' + (type ? ' ' + type : '');
+      setTimeout(() => toast.className = 'toast', 2500);
+    }
+
+    // Check hash for auto-open
+    if (window.location.hash === '#yeni') {
+      setTimeout(() => openProductModal(), 500);
+    } else if (window.location.hash === '#csv') {
+      setTimeout(() => openCSVModal(), 500);
+    }
+  </script>
+</body>
+</html>
